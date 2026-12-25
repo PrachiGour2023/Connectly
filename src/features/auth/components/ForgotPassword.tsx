@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
     Mail,
     Loader2,
@@ -14,35 +14,13 @@ import Input from '../../../components/ui/Input';
 import { emailVarifySchema } from '../../../utils/formSchemas';
 import z from 'zod';
 
-const ToastNotification = ({ toast, onClose }) => {
-    if (!toast) return null;
-
-    return (
-        <div
-            role="status"
-            aria-live="polite"
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-[#111827] text-white text-[13.5px] font-medium shadow-lg border border-white/10 transition-all"
-        >
-            <ArrowLeft className="w-4 h-4 text-[#4ade80] shrink-0" />
-            <span>{toast.message}</span>
-            <button
-                type="button"
-                onClick={onClose}
-                className="ml-2 text-white/60 hover:text-white text-xs font-semibold focus:outline-none"
-            >
-                Dismiss
-            </button>
-        </div>
-    );
-};
-
 const ResetPasswordCard = () => {
     const [email, setEmail] = useState('');
-    const [error, setError] = useState({});
+    const [error, setError] = useState<Record<string, string[]>>({});
     const [isSent, setIsSent] = useState(false);
     const [signedInBanner, setSignedInBanner] = useState(false)
 
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
         e.preventDefault();
         const result = emailVarifySchema.safeParse({ email })
         if (!result.success) {
@@ -55,17 +33,18 @@ const ResetPasswordCard = () => {
 
     const handleChangeEmail = () => {
         setIsSent(false);
-        setError('');
+        setError({});
     };
 
     const { mutate: forgotUserPassword, isPending, isError, error: apiError } = useMutation({
-        mutationFn: authServices.forgotPassword,
+        mutationFn: (email: string) => authServices.forgotPassword(email),
         onSuccess: (res) => {
-            if (res.success) {
+            if (res.data.success) {
                 setSignedInBanner(true)
                 setTimeout(() => {
                     setIsSent(true);
-                }, 850)
+                    setSignedInBanner(false);
+                }, 1000)
             }
         }
     })
@@ -83,7 +62,7 @@ const ResetPasswordCard = () => {
             {signedInBanner && (
                 <div className="mb-5 flex items-center gap-2.5 rounded-md bg-[#eef7f1] border border-[#cce5d4] px-3.5 py-2.5 text-[13px] font-medium text-[#046c31]">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>Signed in successfully. Redirecting to your feed…</span>
+                    <span>Email verified successfully, link sent...</span>
                 </div>
             )}
             {!isSent ? (
@@ -96,7 +75,6 @@ const ResetPasswordCard = () => {
                             placeholder="you@company.com"
                             handleChange={(e) => {
                                 setEmail(e.target.value);
-                                if (error) setError('');
                             }}
                         />
                         {error.email && <span className='text-red-500 text-xs'>{error.email[0]}</span>}
@@ -105,7 +83,6 @@ const ResetPasswordCard = () => {
                         <button
                             type="submit"
                             disabled={isPending}
-                            onClick={() => forgotUserPassword(email)}
                             className="w-full h-[46px] rounded-[5px] bg-[#0B6633] hover:bg-[#095329] active:scale-[0.99] text-white text-[14.5px] font-semibold flex items-center justify-center gap-2 transition-all disabled:opacity-75 cursor-pointer"
                         >
                             {isPending ? (

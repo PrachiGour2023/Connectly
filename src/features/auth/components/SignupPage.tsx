@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Loader2, TriangleExclamationPoint } from 'lucide-react';
-import Logo from '../../../assets/logo.png';
 import Input from '../../../components/ui/Input';
 import { GitHubIcon, GoogleIcon } from '../../../assets/index';
 import { Link, useNavigate } from 'react-router';

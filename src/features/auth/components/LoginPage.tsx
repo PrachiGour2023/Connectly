@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { ArrowRight, Loader2, CheckCircle2, TriangleExclamationPoint } from 'lucide-react';
-import Logo from '../../../assets/logo.png';
 import Input from '../../../components/ui/Input';
 import { GitHubIcon, GoogleIcon } from '../../../assets/index';
 import { Link, useNavigate } from 'react-router';
@@ -21,7 +20,7 @@ const LoginPage = () => {
 
 
   const { mutate: userLogin, isPending, isError, error: apiError } = useMutation({
-    mutationFn: login,
+    mutationFn: (credentials: { username: string; password: string }) => login(credentials),
     onSuccess: (user) => {
       setSignedInBanner(true)
       setTimeout(() => {
@@ -52,9 +51,9 @@ const LoginPage = () => {
     <div className="min-h-screen w-full bg-[#f7faf5] flex flex-col items-center justify-center px-4 py-10 sm:py-12 font-sans antialiased text-[#111827]">
       <div className="w-full max-w-[420px] flex flex-col items-center">
         {/* Header / Brand Section */}
-        <BrandHeader 
-           heading='Welcome back'
-           subtitle='Sign in to read operator notes, posts, and peer discussions.'
+        <BrandHeader
+          heading='Welcome back'
+          subtitle='Sign in to read operator notes, posts, and peer discussions.'
         />
 
         {/* Login Card */}
