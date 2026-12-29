@@ -22,9 +22,7 @@ export const routes = createBrowserRouter([
     },
     {
         element: <ProtectedRoute />,
-        children: [
-            { path: '/dashboard', element: <PostFeed /> },
-        ]
+        children: []
     }
 ])
 
