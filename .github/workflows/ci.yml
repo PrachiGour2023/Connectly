@@ -47,4 +47,4 @@ jobs:
       run: npm ci
 
     - name: "Running tests"
-      run: npm run test
+      run: npx vitest
