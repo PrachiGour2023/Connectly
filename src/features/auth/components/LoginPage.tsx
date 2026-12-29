@@ -11,12 +11,12 @@ import BrandHeader from '../../../layouts/BrandHeader';
 
 const LoginPage = () => {
 
-  const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<Record<string, string[]>>({});
   const [signedInBanner, setSignedInBanner] = useState<boolean>(false);
   const { login, setUser } = useAuth();
+  const navigate = useNavigate();
 
 
   const { mutate: userLogin, isPending, isError, error: apiError } = useMutation({
@@ -74,7 +74,7 @@ const LoginPage = () => {
           )}
 
           <form className="space-y-5" noValidate onSubmit={handleSubmit}>
-            {/* Work email */}
+            {/* Work username */}
             <div>
 
               <Input
@@ -102,8 +102,8 @@ const LoginPage = () => {
 
             {/* Primary Sign in Button */}
             <button
-              type="submit"
               disabled={isPending}
+              data-testid="submit-form"
               className="w-full py-2.5 px-4 rounded-md bg-[#046c31] hover:bg-[#035627] active:scale-[0.99] text-white text-[14.5px] font-semibold flex items-center justify-center gap-2 transition-all shadow-sm disabled:opacity-80 disabled:cursor-not-allowed mt-1"
             >
               {isPending ? (
@@ -141,7 +141,6 @@ const LoginPage = () => {
             </button>
             <button
               type="button"
-              // onClick={() => showNotification('Continuing with GitHub SSO…', 'info')}
               className="w-full py-2.5 px-3 rounded-md bg-white border border-[#d1d5db] hover:bg-[#f9fafb] active:scale-[0.99] text-[13.5px] font-medium text-[#1f2937] flex items-center justify-center gap-2 transition-all"
             >
               <GitHubIcon />

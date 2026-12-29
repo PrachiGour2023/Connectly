@@ -1,6 +1,5 @@
 import {
     Home,
-    SquarePen,
     Bell,
     Search,
     LogOut,
@@ -13,18 +12,22 @@ import { useAuth } from '../context/AuthContext';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 
-export const Navbar = ({ activeNav, setActiveNav, searchQuery, setSearchQuery }) => {
+interface NavProps {
+    activeNav: string;
+    setActiveNav: (nav: string) => void;
+    searchQuery: string;
+    setSearchQuery: (query: string) => void;
+}
 
-
+export const Navbar = ({ activeNav, setActiveNav, searchQuery, setSearchQuery }: NavProps) => {
     const { logout, user } = useAuth();
-    console.log(user);
     const navigate = useNavigate();
 
     const navItems = [
         { id: 'Feed', label: 'Feed', icon: Home },
         { id: 'Network', label: 'Network', icon: UsersRound },
         { id: 'Messaging', label: 'Messaging', icon: MessagesSquare },
-        { id: 'Notification', label: 'Notification', icon: Bell}
+        { id: 'Notification', label: 'Notification', icon: Bell }
     ];
 
     const { mutate: logoutUser } = useMutation({
@@ -89,15 +92,15 @@ export const Navbar = ({ activeNav, setActiveNav, searchQuery, setSearchQuery })
                         {
                             user?.avatar?.url ? (
                                 <img
-                                    src={user.avatar?.url}
-                                    alt={user.username}
+                                    src={user?.avatar?.url}
+                                    alt={user?.username}
                                     className="w-8 h-8 rounded-full object-cover border border-[#e5eae2]"
                                 />
                             ) : <CircleUserRound size={26} className="w-8 h-8 rounded-full object-cover border border-[#e5eae2]" strokeWidth={1} />
                         }
 
                         <span className="hidden lg:inline text-sm font-semibold text-slate-800">
-                            {user.username ?? 'User'}
+                            {user?.username ?? 'User'}
                         </span>
                     </div>
 

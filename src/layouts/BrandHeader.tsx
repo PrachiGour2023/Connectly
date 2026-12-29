@@ -1,4 +1,4 @@
-import Logo from '../assets/logo.png';
+import Logo from '../assets/logo.png'
 
 const BrandHeader = ({ heading, subtitle, email }: {
     heading: string,

@@ -3,12 +3,12 @@ import { authServices } from "../features/auth/authService";
 import { useState, useEffect, useCallback } from "react";
 import { refreshAccessToken, setAccessToken } from "../services/apiClient";
 import { useQueryClient } from "@tanstack/react-query";
-import type { AuthContextType, LoginCreds, SignupCreds } from "./type";
+import type { AuthContextType, LoginCreds, SignupCreds, User } from "./type";
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
     const queryClient = useQueryClient();
-    const [user, setUser] = useState<any | null>(null);
+    const [user, setUser] = useState<User | null>(null);
     const [isInitializing, setIsInitializing] = useState<boolean>(true)
 
     useEffect(() => {

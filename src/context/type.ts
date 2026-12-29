@@ -1,20 +1,16 @@
 export interface User {
-    accessToken: string;
-    refreshToken: string;
-    user: {
+    _id: string;
+    avatar: {
         _id: string;
-        avatar: {
-            _id: string;
-            url: string;
-        },
-        createdAt: string;
-        email: string;
-        isEmailVerified: boolean;
-        loginType: string;
-        role: string;
-        updatedAt: string;
-        username: string;
-    }
+        url: string;
+    },
+    createdAt: string;
+    email: string;
+    isEmailVerified: boolean;
+    loginType: string;
+    role: string;
+    updatedAt: string;
+    username: string;
 }
 
 export interface LoginCreds {
@@ -29,7 +25,7 @@ export interface SignupCreds {
 }
 
 export interface AuthContextType {
-    user: User,
+    user: User | null,
     login: (credentials: LoginCreds) => Promise<User>
     signup: (credentials: SignupCreds) => Promise<void>
     logout: () => Promise<void>

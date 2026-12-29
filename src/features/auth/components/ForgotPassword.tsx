@@ -81,7 +81,6 @@ const ResetPasswordCard = () => {
                     </div>
                     <div className='flex flex-col items-center space-y-2'>
                         <button
-                            type="submit"
                             disabled={isPending}
                             className="w-full h-[46px] rounded-[5px] bg-[#0B6633] hover:bg-[#095329] active:scale-[0.99] text-white text-[14.5px] font-semibold flex items-center justify-center gap-2 transition-all disabled:opacity-75 cursor-pointer"
                         >
