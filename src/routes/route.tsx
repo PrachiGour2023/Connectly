@@ -5,9 +5,15 @@ import { RouterProvider } from "react-router/dom";
 import LoginPage from "../features/auth/components/LoginPage";
 import SignupPage from "../features/auth/components/SignupPage";
 import { Navigate } from "react-router";
-import PostFeed from "../features/feed/components/PostFeed";
 import ForgotPassword from "../features/auth/components/ForgotPassword";
 import ResetPassword from "../features/auth/components/ResetPassword";
+import Dashboard from "../features/post/component/Dashboard";
+
+const user = {
+    id: 1,
+    isAdmin: true,
+    name: 'Prachi'
+}
 
 export const routes = createBrowserRouter([
     {
@@ -22,7 +28,9 @@ export const routes = createBrowserRouter([
     },
     {
         element: <ProtectedRoute />,
-        children: []
+        children: [
+            { path: '/dashboard', element: <Dashboard user={user} /> },
+        ]
     }
 ])
 
